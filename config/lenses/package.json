@@ -8,7 +8,7 @@
     "build": "node build.mjs"
   },
   "devDependencies": {
-    "@embabel/runtime-types": "file:../../../assistant/tooling/runtime-types",
+    "@embabel/runtime-types": "git+https://github.com/embabel-worlds/runtime-types.git#v0.0.1",
     "esbuild": "^0.21.0",
     "typescript": "^5.4.0"
   }
