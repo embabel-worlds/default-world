@@ -8,10 +8,29 @@
 #
 # The schema line for HAS_FILE lists the folders this world has named, so a question saying "under
 # documents" can become the path prefix. With no folder named, neither type appears.
+# File is the PARENT every kind of file answers to: the files in the user's own folders (LocalFile,
+# below) and any a realm brings (Google Drive's GoogleDriveFile, …). It declares the vocabulary every
+# file shares and no door of its own, so a query naming :File is answered by every system with a
+# join, the way :Memory is by every memory system; name a child to read one system alone.
 - name: File
   visibility: internal
   userAnchor: false
-  description: "A file in one of the user's own folders (documents, notes, projects), reached from the user: (me:AssistantUser)-[:HAS_FILE]->(f:File). Its path starts with the folder's name. A row is metadata; f.content exists only when the query filters on it, and is then only the matching lines."
+  description: "A file the user has, wherever it lives: in their own folders (path starts with the folder's name), in Google Drive (path starts with 'drive/'), or any other store a realm adds. Reach it from the user, (me:AssistantUser)-[:HAS_FILE]->(f:File), or from a free-text Concept for content, (:Concept {value:'…'})-[:RELEVANT_TO {via:'keyword'}]->(f:File); every store answers. Name a child (:LocalFile, :GoogleDriveFile) to read one store only. A row is metadata; f.content, where a store offers it, is only the lines matching the query's own content filter."
+  properties:
+    path:
+      description: "Where the file is, as a path that starts with its store's or folder's name: 'documents/2026/plan.md', 'drive/Q3 plan'. f.path STARTS WITH '<name>/' is 'in that folder or store'."
+    name: "File name, with its extension when it has one."
+    ext: "Lower-cased extension without the dot ('md', 'pdf', 'docx'); absent for files that have none, such as Google Docs."
+    url: "The link or file:// URL that opens the file."
+    sizeBytes: "Size in bytes, a number; absent where the store does not size a file."
+    modifiedAt: "When it last changed, ISO-8601; filter recency with a string literal or datetime(f.modifiedAt)."
+    createdAt: "When it was created, ISO-8601."
+
+- name: LocalFile
+  parents: [File]
+  visibility: internal
+  userAnchor: false
+  description: "A file in one of the user's own folders (documents, notes, projects), reached from the user: (me:AssistantUser)-[:HAS_FILE]->(f:LocalFile), or as a File beside every other store. Its path starts with the folder's name. A row is metadata; f.content exists only when the query filters on it, and is then only the matching lines."
   virtualJoins:
     - anchorLabel: AssistantUser
       relationship: HAS_FILE
