@@ -8,6 +8,12 @@
 - name: research
   repo: https://github.com/embabel-worlds/realm-research.git
   version: "main"
+# What github requires: its issues and pull requests are an Issue and a ChangeRequest of the dev
+# vocabulary. A realm's requires are checked, not fetched, so it is listed here, ahead of github, and
+# a new world builds once with both rather than loading github held back and rebuilding for it.
+- name: dev-vocabulary
+  repo: https://github.com/embabel-worlds/realm-dev-vocabulary.git
+  version: "main"
 - name: github
   repo: https://github.com/embabel-worlds/realm-github.git
   version: "main"
