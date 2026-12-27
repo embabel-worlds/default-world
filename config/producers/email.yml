@@ -8,7 +8,7 @@
 # score lands on the RELEVANT_TO edge (query it as r.score).
 # minScore 0.0 (no floor): the anchor text is a short name/subject, which embeds
 # far from topical thread-summary vectors — a high floor returns nothing. Rely on
-# top-k + ORDER BY r.score so the caller judges relevance from the score.
+# top-k + ORDER BY r.rank (1 is best), and return r.score to say how near each one is.
 - name: relatedThreads
   kind: vector
   index: email_threads

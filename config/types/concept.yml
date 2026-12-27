@@ -4,7 +4,7 @@
 # This is the GENERAL relevance anchor — point it at any indexed target via RELEVANT_TO.
 #
 #   MATCH (c:Concept {value:'cars'})-[r:RELEVANT_TO]->(t:RelevantEmailThread)
-#   RETURN t.subject, t.participantNames, r.score ORDER BY r.score DESC
+#   RETURN t.subject, t.participantNames, r.score ORDER BY r.rank
 #
 # See specs/VIRTUAL_CYPHER.md.
 - name: Concept

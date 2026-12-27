@@ -81,11 +81,11 @@
       type: int
       default: 5
       description: "Documents to reduce, best-matching first."
-  # The `about` join is the cheap one: a single embedding pass ranks the corpus, and `r.score`
-  # orders it. `judged` would re-read every candidate with an LLM before the reduction even starts.
+  # The `about` join is the cheap one: a single embedding pass ranks the corpus, and `r.rank`
+  # is that order (1 is best); `r.score` says how near a document is, which is not the same. `judged` would re-read every candidate with an LLM before the reduction even starts.
   cypher: |
     MATCH (:Concept {value: $topic})-[r:RELEVANT_TO {mode: 'about'}]->(d:Document)
-    WITH d, r ORDER BY r.score DESC LIMIT $limit
+    WITH d, r ORDER BY r.rank LIMIT $limit
     RETURN synthesize(d.content, $question, {ai: {voice: $voice}}) AS position
 
 - name: document_themes
